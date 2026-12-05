@@ -1,0 +1,99 @@
+{
+  "miejscowosci": [
+    {
+      "geonames_id": 3071213,
+      "nazwa": "Mała Strana",
+      "obecnie_czesc": "Praga",
+      "opis": "Samodzielne miasto do połączenia miast praskich w 1784 r.",
+      "rok_wlaczenia": 1784,
+      "zrodlo_url": "https://www.praha1.cz/mestska-cast/o-mestske-casti/historie/"
+    },
+    {
+      "geonames_id": 3099654,
+      "nazwa": "Fordon",
+      "obecnie_czesc": "Bydgoszcz",
+      "opis": "Dawniej samodzielna miejscowość; obecnie część Bydgoszczy (od 1973 r.).",
+      "rok_wlaczenia": 1973,
+      "zrodlo_url": "https://www.bydgoszcz.pl/aktualnosci/tresc/fordon-ma-juz-600-lat-czas-na-swietowanie/"
+    },
+    {
+      "geonames_id": 3090147,
+      "nazwa": "Oliwa",
+      "obecnie_czesc": "Gdańsk",
+      "opis": "Dawniej samodzielna miejscowość; obecnie część Gdańska (od 1926 r.).",
+      "rok_wlaczenia": 1926,
+      "zrodlo_url": "https://media.gdansk.pl/komunikaty/872842/oliwa-ktorej-nie-znasz-wspolne-swietowanie-100-lecia-dzielnicy"
+    },
+    {
+      "geonames_id": 3088694,
+      "nazwa": "Podgórze",
+      "obecnie_czesc": "Kraków",
+      "opis": "Dawniej samodzielne miasto; obecnie część Krakowa (od 1915 r.).",
+      "rok_wlaczenia": 1915,
+      "zrodlo_url": "https://www.krakow.pl/instcbi/35742/inst/11683/1041/Podgorze.html"
+    },
+    {
+      "geonames_id": 3096401,
+      "nazwa": "Kazimierz",
+      "obecnie_czesc": "Kraków",
+      "opis": "Dawniej samodzielne miasto; obecnie część Krakowa (od 1800 r.).",
+      "rok_wlaczenia": 1800,
+      "zrodlo_url": "https://budzet.krakow.pl/projekty2021/3902-pokazmy-%E2%99%94k%E2%99%94-mury-kazimierza.html"
+    },
+    {
+      "geonames_id": 756320,
+      "nazwa": "Ursus",
+      "obecnie_czesc": "Warszawa",
+      "opis": "Dawniej samodzielne miasto; obecnie część Warszawy (od 1977 r.).",
+      "rok_wlaczenia": 1977,
+      "zrodlo_url": "https://warszawa.ap.gov.pl/wp-content/uploads/2026/01/Ksiega1_Kronika_Warszawy_2-2025_lekki_z_okladka1.pdf"
+    },
+    {
+      "geonames_id": 756004,
+      "nazwa": "Wesoła",
+      "obecnie_czesc": "Warszawa",
+      "opis": "Dawniej samodzielne miasto; obecnie część Warszawy (od 2002 r.).",
+      "rok_wlaczenia": 2002,
+      "zrodlo_url": "https://warszawa.stat.gov.pl/files/gfx/warszawa/pl/defaultaktualnosci/752/6/11/1/rocznik_warszawy_2004.pdf"
+    },
+    {
+      "geonames_id": 3100874,
+      "nazwa": "Dąbie",
+      "obecnie_czesc": "Szczecin",
+      "opis": "Dawniej samodzielne miasto; obecnie część Szczecina (ostatecznie od 1948 r.; wcześniejsze włączenie w 1939 r.).",
+      "rok_wlaczenia": 1948,
+      "zrodlo_url": "https://www.pomeranica.pl/wiki/D%C4%85bie_%28osiedle%29"
+    },
+    {
+      "geonames_id": 3081318,
+      "nazwa": "Wrzeszcz",
+      "obecnie_czesc": "Gdańsk",
+      "opis": "Dawniej odrębna wieś; obecnie część Gdańska (od 1814 r.).",
+      "rok_wlaczenia": 1814,
+      "zrodlo_url": "https://download.cloudgdansk.pl/gdansk-pl/d/201812119525/wrzeszcz_dolny.pdf"
+    },
+    {"geonames_id": 768008, "nazwa": "Kosocice", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3085257, "nazwa": "Soboniowice", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3087392, "nazwa": "Rajsko", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3081375, "nazwa": "Wróblowice", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3083928, "nazwa": "Swoszowice", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3090069, "nazwa": "Opatkowice", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3086110, "nazwa": "Sidzina", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3082889, "nazwa": "Tyniec", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3090128, "nazwa": "Olszanica", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3091274, "nazwa": "Mydlniki", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 765821, "nazwa": "Łuczanowice", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 768064, "nazwa": "Kościelniki", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 755072, "nazwa": "Wolica", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 754665, "nazwa": "Wyciąże", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 761130, "nazwa": "Przewóz", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 775938, "nazwa": "Bieżanów", "obecnie_czesc": "Kraków", "opis": "Dawna wieś; dziś część Krakowa. Włączana etapami: część w 1941 r., pozostałe tereny w 1973 r.", "rok_wlaczenia": 1973, "zrodlo_url": "https://www.krakow.pl/getHtml?dok_id=267019"},
+    {"geonames_id": 3095856, "nazwa": "Kokoszki", "obecnie_czesc": "Gdańsk", "opis": "Dawniej odrębna wieś; obecnie część Gdańska (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://media.gdansk.pl/komunikaty/795274/historie-gdanskich-dzielnic-vii-rusza-zbiorka-fotografii-do-projektu"},
+    {"geonames_id": 3092186, "nazwa": "Matarnia", "obecnie_czesc": "Gdańsk", "opis": "Dawniej odrębna wieś; obecnie część Gdańska (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://media.gdansk.pl/komunikaty/795274/historie-gdanskich-dzielnic-vii-rusza-zbiorka-fotografii-do-projektu"},
+    {"geonames_id": 3089823, "nazwa": "Osowa", "obecnie_czesc": "Gdańsk", "opis": "Dawniej odrębna wieś; obecnie część Gdańska (od 1973 r.).", "rok_wlaczenia": 1973, "zrodlo_url": "https://media.gdansk.pl/komunikaty/795274/historie-gdanskich-dzielnic-vii-rusza-zbiorka-fotografii-do-projektu"},
+    {"geonames_id": 3102643, "nazwa": "Brochów", "obecnie_czesc": "Wrocław", "opis": "Dawniej samodzielna miejscowość; obecnie część Wrocławia (od 1951 r.).", "rok_wlaczenia": 1951, "zrodlo_url": "https://www.wroclaw.pl/dla-mieszkanca/wroclawskie-osiedla-poznaj-brochow-na-dobry-relaks-izlota-jesien-zycia"},
+    {"geonames_id": 3097127, "nazwa": "Jeżyce", "obecnie_czesc": "Poznań", "opis": "Dawniej odrębna miejscowość; obecnie część Poznania (od 1900 r.).", "rok_wlaczenia": 1900, "zrodlo_url": "https://zzmpoznan.pl/mim/wortals/odpady/news,1194/125-rocznica-przylaczenia-jezyc-lazarza-i-wildy-do-poznania,250188.html"},
+    {"geonames_id": 3083974, "nazwa": "Święty Łazarz", "obecnie_czesc": "Poznań", "opis": "Dawniej odrębna miejscowość; obecnie część Poznania (od 1900 r.).", "rok_wlaczenia": 1900, "zrodlo_url": "https://zzmpoznan.pl/mim/wortals/odpady/news,1194/125-rocznica-przylaczenia-jezyc-lazarza-i-wildy-do-poznania,250188.html"},
+    {"geonames_id": 3081969, "nazwa": "Wilda", "obecnie_czesc": "Poznań", "opis": "Dawniej odrębna miejscowość; obecnie część Poznania (od 1900 r.).", "rok_wlaczenia": 1900, "zrodlo_url": "https://zzmpoznan.pl/mim/wortals/odpady/news,1194/125-rocznica-przylaczenia-jezyc-lazarza-i-wildy-do-poznania,250188.html"}
+  ]
+}

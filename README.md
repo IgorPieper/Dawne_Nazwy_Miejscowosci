@@ -1,100 +1,34 @@
-# Dawne Nazwy Miejscowości
+# Dawne Nazwy Miejscowości — 2.0
 
-🌍 Strona projektu: https://igorpieper.github.io/Dawne_Nazwy_Miejscowosci/
+[Otwórz wyszukiwarkę](https://igorpieper.github.io/Dawne_Nazwy_Miejscowosci/)
 
-**Dawne Nazwy Miejscowości** to otwarty, prosty w użyciu projekt, którego celem jest ułatwienie identyfikacji miejscowości występujących w dawnych dokumentach, aktach archiwalnych i źródłach historycznych.
+Baza do poszukiwań genealogicznych: **30 701 miejscowości** oraz **78 395 nazw alternatywnych**. Obejmuje dzisiejszą Polskę i wybrane obszary historycznie z nią związane. Nazwa główna jest polska lub historycznie polska; inne nazwy służą do odnajdywania miejsca w dawnych zapisach.
 
-Projekt powstał z bardzo praktycznej potrzeby.
-Podczas pracy z **archiwaliami, starymi aktami, księgami metrykalnymi, mapami czy dokumentami urzędowymi** regularnie pojawiają się **dawne, obcojęzyczne lub już nieużywane nazwy miejscowości**. Ich poprawne powiązanie z dzisiejszą lokalizacją bywa trudne, czasochłonne i podatne na błędy — zwłaszcza gdy ta sama nazwa występowała w wielu regionach.
+## Korzystanie
 
-Ten projekt ma to uprościć.
+Wpisz nazwę obecną, dawną lub obcojęzyczną. Przełączniki pozwalają szukać w nazwie, innych nazwach i lokalizacji. Wyszukiwanie obsługuje zapis bez polskich znaków, cyrylicę i alfabet hebrajski. Dopisek „Od [rok] część [miejscowości].” oznacza dawniej samodzielną miejscowość włączoną do innej.
 
----
+PL/EN zmienia wyłącznie interfejs. Przycisk Źródła otwiera materiały źródłowe, a Contact Me kopiuje adres e-mail. Dostępne są także przyciski wsparcia i innych aplikacji autora.
 
-## 🎯 Cel projektu
+## Hosting i pliki
 
-* umożliwić **szybkie wyszukiwanie dawnych nazw miejscowości**
-* powiązać je z **obecną nazwą i lokalizacją administracyjną**
-* ograniczyć pomyłki wynikające z powtarzających się nazw
-* stworzyć **otwartą bazę**, którą można łatwo rozwijać i poprawiać
+Strona działa w GitHub Pages z gałęzi **main**, katalogu głównego, pod dotychczasowym adresem. Nie wymaga instalacji ani procesu budowania. Można również pobrać cały projekt i otworzyć `index.html` lokalnie. Należy zachować katalog `Dane`.
 
-Projekt jest skierowany m.in. do:
+- `index.html` — interfejs i wyszukiwarka.
+- `Dane/miejscowosci.js` — komplet danych ładowany przez stronę.
+- [Miejscowosci.json](Miejscowosci.json) — eksport nazw, lokalizacji, współrzędnych i podstaw wyboru nazwy; zachowany adres z wersji 1.0.
+- `Dane/zrodla-*.json` — źródła i sumy kontrolne materiałów.
+- [Dane/dawne-samodzielne.json](Dane/dawne-samodzielne.json) — dokumentacja potwierdzonych przyłączeń.
+- `favicon.svg`, `VERSION`, `.nojekyll`, `CHANGELOG.md` — ikona, wersja, obsługa Pages i opis zmian.
 
-* archiwistów i genealogów
-* historyków i regionalistów
-* badaczy dawnych dokumentów
-* osób pracujących z aktami parafialnymi i urzędowymi
-* wszystkich, którzy „kopią w papierach” i trafiają na nazwy, których nie ma już na współczesnych mapach
+Wydanie pomija pobrane archiwa, pamięć roboczą importera, nierozpoznane rekordy, duże raporty pośrednie i nieużywany konwerter PDF. Nie są potrzebne do działania strony.
 
----
+## Źródła i ograniczenia
 
-## 🗂 Struktura danych
+GeoNames, wykazy KSNG/GUGiK (2019 oraz miejscowości Ukrainy 2025), indeks i georeferencja Słownika geograficznego Królestwa Polskiego IHPAN (Grzegorz Myrda) oraz Wikidata. Odnośniki są dostępne w oknie Źródła i manifestach. Nazwy łączono identyfikatorem GeoNames albo nazwą i współrzędnymi; wpisy bez innej nazwy i rozpoznane polskie formy odmiany są wykluczone.
 
-Dane przechowywane są w jednym, czytelnym pliku:
+To indeks pomocniczy, nie kompletny spis wszystkich zapisów historycznych. Nie każdy wariant obcojęzyczny jest nazwą historyczną. Dane źródłowe mogą zawierać błędy; przy przypisywaniu metryki porównaj lokalizację, parafię i sąsiednie miejscowości. Pomocnicze mapy Historical Basemaps służyły do określenia zasięgu; nie dowodzą daty założenia osady ani szczegółowego przebiegu dawnych granic. Prusy Książęce uwzględniono jako dawne lenno Korony.
 
-```
-Miejscowosci.json
-```
+## Licencje
 
-Format jest celowo **prosty i jednoznaczny**:
-
-```json
-{
-  "miejscowosci": [
-    {
-      "nazwa": "Wrocław",
-      "lokalizacja": "woj. dolnośląskie, pow. miasto Wrocław",
-      "inne_nazwy": ["Breslau", "Vratislavia"],
-      "notka":
-    }
-  ]
-}
-```
-
-* `nazwa` – obecna, oficjalna nazwa miejscowości
-* `lokalizacja` – opis administracyjny pozwalający jednoznacznie ją zidentyfikować
-* `inne_nazwy` – dawne, historyczne lub obcojęzyczne nazwy
-* `notka` - dodatkowa informacja
-
----
-
-## 🔍 Wyszukiwarka
-
-Repozytorium zawiera prostą stronę WWW działającą **w 100% w przeglądarce** (bez serwera), która pozwala:
-
-* wyszukiwać po nazwie obecnej
-* wyszukiwać po nazwach dawnych / obcych
-* filtrować po lokalizacji
-* szybko skopiować wyniki
-
-Strona została zaprojektowana tak, aby była **czytelna również dla osób nietechnicznych**.
-
----
-
-## 🤝 Wkład i rozwój
-
-Projekt jest **otwarty**.
-
-Możesz:
-
-* dodawać nowe miejscowości
-* uzupełniać brakujące dawne nazwy
-* poprawiać lokalizacje
-* zgłaszać błędy lub wątpliwości
-
-Jeśli korzystasz z danych w swojej pracy lub publikacjach, pamiętaj o **podaniu źródła**.
-
----
-
-## 📜 Licencja
-
-Projekt udostępniony na licencji **MIT License**.
-
-Oznacza to, że:
-
-* możesz korzystać z danych i kodu w dowolnym celu
-* możesz je modyfikować i rozpowszechniać
-* wymagane jest jedynie zachowanie informacji o autorze i źródle
-
-
-— to repozytorium jest właśnie dla Ciebie.
+Kod: dotychczasowa deklaracja MIT. Dane GeoNames: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), z atrybucją [GeoNames](https://www.geonames.org/). Wikidata: CC0. Historyczne mapy: Historical Basemaps, André Ourednik i współautorzy, GPL-3.0. Pozostałe źródła wskazano w manifestach; licencja kodu nie zmienia praw do materiałów źródłowych. Pochodzenie poszczególnych nazw pierwotnego zbioru nie zostało udokumentowane.

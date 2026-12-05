@@ -1,0 +1,140 @@
+{
+  "zrodlo": "GeoNames",
+  "adres": "https://www.geonames.org/",
+  "licencja": "CC BY 4.0",
+  "licencja_url": "https://creativecommons.org/licenses/by/4.0/",
+  "pliki": [
+    {
+      "plik": "PL-places/PL.txt",
+      "pobrano_utc": "2026-12-05T21:29:19.387Z",
+      "url": "https://download.geonames.org/export/dump/PL.zip",
+      "sha256": "7811e6669a85593eb424c1eb47fb6b3704cda1d19149a638541a5b3cd4207afa"
+    },
+    {
+      "plik": "PL-alternates/PL.txt",
+      "pobrano_utc": "2026-12-05T21:29:20.075Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/PL.zip",
+      "sha256": "0fe1665c29eccdc91f027d72e1f554b456dd2497c3030f8c6c006c2f39931dec"
+    },
+    {
+      "plik": "UA-places/UA.txt",
+      "pobrano_utc": "2026-12-05T21:29:20.450Z",
+      "url": "https://download.geonames.org/export/dump/UA.zip",
+      "sha256": "9f3b3c224ffaf1760da0c5e58022c1fd017314a7a46a1f0c8f884caddf79b4d2"
+    },
+    {
+      "plik": "UA-alternates/UA.txt",
+      "pobrano_utc": "2026-12-05T21:29:20.852Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/UA.zip",
+      "sha256": "7a7ecaa8c6050e48d86403b0d4f3049f35dc65945e421132711fd96b0d82daef"
+    },
+    {
+      "plik": "BY-places/BY.txt",
+      "pobrano_utc": "2026-12-05T21:29:21.247Z",
+      "url": "https://download.geonames.org/export/dump/BY.zip",
+      "sha256": "b116d592ade770f9adc5b78046f304694945041fe5eec2f3be148b7e0507f82b"
+    },
+    {
+      "plik": "BY-alternates/BY.txt",
+      "pobrano_utc": "2026-12-05T21:29:21.570Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/BY.zip",
+      "sha256": "256b4230268c34a9f277600fd7ed0f172d04d889c7aadc5191fca7567a7faace"
+    },
+    {
+      "plik": "LT-places/LT.txt",
+      "pobrano_utc": "2026-12-05T21:29:21.879Z",
+      "url": "https://download.geonames.org/export/dump/LT.zip",
+      "sha256": "415791bddbbdef4d4d69fcd13be1b15f460e6bfd23224c4d6b8929236b93b06f"
+    },
+    {
+      "plik": "LT-alternates/LT.txt",
+      "pobrano_utc": "2026-12-05T21:29:22.191Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/LT.zip",
+      "sha256": "ab812153f4e6dbb610e0bf557b76ee85ec45ad36d5960cf2887883dfae1a6d6c"
+    },
+    {
+      "plik": "LV-places/LV.txt",
+      "pobrano_utc": "2026-12-05T21:29:22.559Z",
+      "url": "https://download.geonames.org/export/dump/LV.zip",
+      "sha256": "013e67213ab7e05e2a3b827173c528446b8844c0b68c4b86c28dd04ff90a631a"
+    },
+    {
+      "plik": "LV-alternates/LV.txt",
+      "pobrano_utc": "2026-12-05T21:29:22.837Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/LV.zip",
+      "sha256": "c52ddbdf7bbcb5b95eef666a57ea6689cbddce8dd11029e39aff0bcbb4ea2fec"
+    },
+    {
+      "plik": "EE-places/EE.txt",
+      "pobrano_utc": "2026-12-05T21:29:23.117Z",
+      "url": "https://download.geonames.org/export/dump/EE.zip",
+      "sha256": "625c0244974c30900a3c21d04909388dc986b1777b39a14d80619d50d2038886"
+    },
+    {
+      "plik": "EE-alternates/EE.txt",
+      "pobrano_utc": "2026-12-05T21:29:23.370Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/EE.zip",
+      "sha256": "9d9b7646f84380043b9fdd9ee5a834967c1d4de5af1ca8a02362a60f1432480b"
+    },
+    {
+      "plik": "RU-places/RU.txt",
+      "pobrano_utc": "2026-12-05T21:29:24.177Z",
+      "url": "https://download.geonames.org/export/dump/RU.zip",
+      "sha256": "e56aa87d3c2f39314ebb023fdbf50bcfe430c9f3936ddb303d92ccd28f88de28"
+    },
+    {
+      "plik": "RU-alternates/RU.txt",
+      "pobrano_utc": "2026-12-05T21:29:24.848Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/RU.zip",
+      "sha256": "a37aa6f6873f326313396134ae0f363a2bd61b7a89648ce39b8a88ff01685e8a"
+    },
+    {
+      "plik": "DE-places/DE.txt",
+      "pobrano_utc": "2026-12-05T21:29:25.375Z",
+      "url": "https://download.geonames.org/export/dump/DE.zip",
+      "sha256": "96cc8e2194f8df63a3da4337f2c76a00273a608de770cd0a542ebd4d39b80808"
+    },
+    {
+      "plik": "DE-alternates/DE.txt",
+      "pobrano_utc": "2026-12-05T21:29:25.813Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/DE.zip",
+      "sha256": "64f684569bdc737afb660b579309015cde52c9e3119b6c61d14cb0a622b115d2"
+    },
+    {
+      "plik": "CZ-places/CZ.txt",
+      "pobrano_utc": "2026-12-05T21:29:26.187Z",
+      "url": "https://download.geonames.org/export/dump/CZ.zip",
+      "sha256": "ef365eb25ac47d84f63e60b095f434a583b5f7066791ffe6e51992d61d109f4c"
+    },
+    {
+      "plik": "CZ-alternates/CZ.txt",
+      "pobrano_utc": "2026-12-05T21:29:26.487Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/CZ.zip",
+      "sha256": "1eb759d2ed091c1b6531e97e2bde635ec63920809e702103fb91d2ff689b9f15"
+    },
+    {
+      "plik": "SK-places/SK.txt",
+      "pobrano_utc": "2026-12-05T21:29:26.762Z",
+      "url": "https://download.geonames.org/export/dump/SK.zip",
+      "sha256": "6e66ec2e19c1fc17e89e2ee6f0cc6e41121e4bea453f690ab82413df67e3dab9"
+    },
+    {
+      "plik": "SK-alternates/SK.txt",
+      "pobrano_utc": "2026-12-05T21:29:26.997Z",
+      "url": "https://download.geonames.org/export/dump/alternatenames/SK.zip",
+      "sha256": "f9429785e2577d79c9c8f574bb7136b727778743aadd2229dbe6a24dbb8dbef4"
+    },
+    {
+      "plik": "admin1CodesASCII.txt",
+      "pobrano_utc": "2026-12-05T21:29:27.205Z",
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3"
+    },
+    {
+      "plik": "admin2Codes.txt",
+      "pobrano_utc": "2026-12-05T21:29:27.578Z",
+      "url": "https://download.geonames.org/export/dump/admin2Codes.txt",
+      "sha256": "7777f97cd30112d82330156b68a68fdf5dcc9be5ec4e410577776b7486e4a7da"
+    }
+  ]
+}

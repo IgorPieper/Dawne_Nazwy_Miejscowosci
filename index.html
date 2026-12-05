@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="application-version" content="2.0" />
 
   <title>Dawne Nazwy Miejscowości</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <meta name="description" content="Wyszukiwarka dawnych i alternatywnych nazw polskich miejscowości." />
   <meta name="color-scheme" content="light dark" />
@@ -67,6 +68,7 @@
 
     .topbar{
       display:flex;
+      flex-wrap:wrap;
       align-items:center;
       justify-content:space-between;
       gap:12px;
@@ -82,6 +84,12 @@
     }
 
     .logo{
+      display:grid;
+      place-items:center;
+      flex-shrink:0;
+      font-family:"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+      font-size:24px;
+      line-height:1;
       width:34px;
       height:34px;
       border-radius:10px;
@@ -121,6 +129,7 @@
       backdrop-filter: blur(10px);
     }
 
+    .search-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
     h1{
       margin:0;
       font-size: clamp(26px, 3.3vw, 42px);
@@ -168,6 +177,10 @@
     }
 
     .btn{
+      text-decoration:none;
+      font-family:inherit;
+      line-height:1.35;
+      justify-content:center;
       display:inline-flex;
       align-items:center;
       gap:10px;
@@ -181,6 +194,20 @@
       user-select:none;
     }
     .btn:hover{ background: rgba(255,255,255,0.09); }
+    .btn:focus-visible { outline:2px solid var(--a2); outline-offset:3px; }
+    .top-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .top-actions .btn { border-radius:999px; }
+    #contactFeedback { font-size:12px; color:var(--muted); }
+    #contactFeedback:empty { display:none; }
+    dialog { width:min(620px, calc(100% - 32px)); max-height:85vh; overflow:auto; padding:24px; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:var(--r); box-shadow:var(--shadow); }
+    dialog::backdrop { background:rgba(0,0,0,.6); backdrop-filter:blur(4px); }
+    .dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .dialog-heading h2 { margin:0; font-size:24px; }
+    .sources-list { padding-left:22px; line-height:1.6; }
+    .sources-list li { margin:14px 0; }
+    .sources-list a { color:var(--text); text-underline-offset:3px; }
+    .sources-list small { display:block; color:var(--muted); }
+    @media(max-width:600px) { .wrap { padding:24px 14px 48px; } .top-actions { width:100%; } .top-actions .btn { flex:1 1 auto; } .top-actions .pill { margin-left:auto; } }
     @media (prefers-color-scheme: light){
       .btn:hover{ background: rgba(0,0,0,0.06); }
     }
@@ -282,6 +309,8 @@
       opacity: 0.95;
     }
 
+    #resultCount { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    #resultCount { margin: 18px 0; }
     mark{
       background: rgba(251,191,36,0.25);
       color: inherit;
@@ -296,25 +325,25 @@
     <div class="topbar">
   <a class="brand" href="#" onclick="return false;">
     <div class="logo" aria-hidden="true"></div>
-    <span>Dawne Nazwy Miejscowości</span>
+    <span id="brandName">Dawne Nazwy Miejscowości</span>
   </a>
 
-  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-    <a class="btn" href="https://github.com/IgorPieper/Dawne_Nazwy_Miejscowosci" target="_blank" rel="noopener noreferrer">
-      Kod strony
-    </a>
-
-    <a class="btn" href="https://discord.gg/bU8NGxNwMR" target="_blank" rel="noopener noreferrer">
-      Miejsce na pytania i sugestie
-    </a>
-
-    <div class="pill" id="metaPill">Wczytuję…</div>
-  </div>
+  <nav class="top-actions" aria-label="Menu" id="topNav">
+    <a class="btn" id="supportLink" href="https://igorpieper.github.io/#support" target="_blank" rel="noopener noreferrer">Wesprzyj rozwój</a>
+    <a class="btn" id="moreAppsLink" href="https://igorpieper.github.io" target="_blank" rel="noopener noreferrer">Więcej Aplikacji</a>
+    <button class="btn" id="contactBtn" type="button">Contact Me</button>
+    <span id="contactFeedback" role="status" aria-live="polite"></span>
+    <button class="btn" id="sourcesBtn" type="button" aria-haspopup="dialog">Źródła</button>
+    <button class="btn" id="langBtn" type="button" lang="en" aria-label="Switch interface to English">EN</button>
+  </nav>
 </div>
 
     <header>
-      <h1>Wyszukiwarka nazw miejscowości</h1>
-      <p class="sub">
+      <div class="search-heading">
+        <h1 id="pageHeading">Wyszukiwarka nazw miejscowości</h1>
+        <div class="pill" id="metaPill">Wczytuję…</div>
+      </div>
+      <p class="sub" id="pageIntro">
         Szukaj po nazwie obecnej albo innej (dawnej/obcojęzycznej). Wyniki pokazują lokalizację, żeby nie mylić miejsc o tej samej nazwie.
       </p>
 
@@ -324,26 +353,26 @@
             <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2"/>
             <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <input id="q" type="text" placeholder="Np. Wrocław, Nowa Wieś, Breslau, Danzig…" autocomplete="off" />
+          <input id="q" type="text" aria-label="Nazwa lub lokalizacja miejscowości" placeholder="Np. Wrocław, Breslau, Lemberg, Wilno, Fordon…" autocomplete="off" />
           <button class="btn" id="clearBtn" title="Wyczyść">Wyczyść</button>
         </div>
 
         <div class="controls">
           <div class="toggles">
-            <label class="toggle" title="Szukaj w: nazwa">
+            <label class="toggle" id="nameToggle" title="Szukaj w: nazwa">
               <input id="tName" type="checkbox" checked />
               <span class="dot" aria-hidden="true"></span>
-              Nazwa
+              <span id="nameLabel">Nazwa</span>
             </label>
-            <label class="toggle" title="Szukaj w: inne_nazwy">
+            <label class="toggle" id="altToggle" title="Szukaj w: inne nazwy">
               <input id="tAlt" type="checkbox" checked />
               <span class="dot" aria-hidden="true"></span>
-              Inne nazwy
+              <span id="altLabel">Inne nazwy</span>
             </label>
-            <label class="toggle" title="Szukaj w: lokalizacja">
+            <label class="toggle" id="locToggle" title="Szukaj w: lokalizacja">
               <input id="tLoc" type="checkbox" />
               <span class="dot" aria-hidden="true"></span>
-              Lokalizacja
+              <span id="locLabel">Lokalizacja</span>
             </label>
           </div>
 
@@ -353,13 +382,26 @@
     </header>
 
     <main>
+      <p id="resultCount" role="status" aria-live="polite">Wpisz nazwę, aby rozpocząć wyszukiwanie.</p>
       <div id="results" class="grid"></div>
     </main>
   </div>
 
+  <dialog id="sourcesDialog" aria-labelledby="sourcesHeading">
+    <div class="dialog-heading"><h2 id="sourcesHeading">Źródła</h2><button class="btn" id="closeSourcesBtn" type="button">Zamknij</button></div>
+    <p class="sub" id="sourcesIntro">Źródła danych wykorzystywane w bazie oraz materiały do weryfikacji nazw historycznych:</p>
+    <ul class="sources-list">
+      <li><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a><small id="sourceGeoNames">Nazwy, warianty językowe, identyfikatory i współrzędne miejscowości. Licencja CC BY 4.0.</small></li>
+      <li><a href="https://www.gov.pl/web/ksng/urzedowy-wykaz-polskich-nazw-geograficznych-swiata2" target="_blank" rel="noopener noreferrer" id="sourceKSNGTitle">KSNG — Urzędowy wykaz polskich nazw geograficznych świata</a><small id="sourceKSNG">Główny Urząd Geodezji i Kartografii, wydanie 2019.</small></li>
+      <li><a href="https://www.gov.pl/web/ksng/wykaz-polskich-nazw-miejscowosci-z-obszaru-ukrainy2" target="_blank" rel="noopener noreferrer" id="sourceUkraine">KSNG — polskie nazwy miejscowości Ukrainy</a></li>
+      <li><a href="https://atlas.ihpan.edu.pl/gis/sgkp/index.php" target="_blank" rel="noopener noreferrer" id="sourceSGKPTitle">Słownik geograficzny Królestwa Polskiego</a><small id="sourceSGKP">Indeks i georeferencja Instytutu Historii PAN; Grzegorz Myrda.</small></li>
+      <li><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a><small id="sourceWikidata">Polskie etykiety nazw i powiązania identyfikatorów. Licencja CC0.</small></li>
+      <li><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener noreferrer">Historical Basemaps</a><small id="sourceBorders">André Ourednik i współautorzy. Pomocnicze mapy dawnych granic; licencja GPL-3.0.</small></li>
+      <li><a href="Dane/dawne-samodzielne.json" target="_blank" rel="noopener" id="sourceIncorporations">Dokumentacja dawnych samodzielnych miejscowości</a><small id="sourceIncorporationsNote">Źródła dotyczące włączenia miejscowości do innych miast.</small></li>
+    </ul>
+  </dialog>
+  <script src="Dane/miejscowosci.js?v=a46cce2857b3"></script>
   <script>
-    // Wszystko jest w root
-    const DATA_URL = "Miejscowosci.json";
 
     const els = {
       q: document.getElementById("q"),
@@ -369,14 +411,61 @@
       tAlt: document.getElementById("tAlt"),
       tLoc: document.getElementById("tLoc"),
       clearBtn: document.getElementById("clearBtn"),
-      copyBtn: document.getElementById("copyBtn")
+      copyBtn: document.getElementById("copyBtn"),
+      resultCount: document.getElementById("resultCount")
     };
 
     let db = [];
     let lastRendered = [];
+    let language = "pl";
+    let loadFailed = false;
+    let contactCopied = false;
+    const ui = {
+      pl: {
+        brandName:"Dawne Nazwy Miejscowości", supportLink:"Wesprzyj rozwój", moreAppsLink:"Więcej Aplikacji", contactBtn:"Contact Me", sourcesBtn:"Źródła", sourcesHeading:"Źródła", closeSourcesBtn:"Zamknij",
+        pageHeading:"Wyszukiwarka nazw miejscowości", pageIntro:"Szukaj po nazwie obecnej albo innej (dawnej/obcojęzycznej). Wyniki pokazują lokalizację, żeby nie mylić miejsc o tej samej nazwie.",
+        nameLabel:"Nazwa", altLabel:"Inne nazwy", locLabel:"Lokalizacja", clearBtn:"Wyczyść", copyBtn:"Kopiuj wyniki",
+        sourcesIntro:"Źródła danych wykorzystywane w bazie oraz materiały do weryfikacji nazw historycznych:",
+        sourceGeoNames:"Nazwy, warianty językowe, identyfikatory i współrzędne miejscowości. Licencja CC BY 4.0.", sourceKSNGTitle:"KSNG — Urzędowy wykaz polskich nazw geograficznych świata", sourceKSNG:"Główny Urząd Geodezji i Kartografii, wydanie 2019.", sourceUkraine:"KSNG — polskie nazwy miejscowości Ukrainy", sourceSGKPTitle:"Słownik geograficzny Królestwa Polskiego", sourceSGKP:"Indeks i georeferencja Instytutu Historii PAN; Grzegorz Myrda.", sourceWikidata:"Polskie etykiety nazw i powiązania identyfikatorów. Licencja CC0.", sourceBorders:"André Ourednik i współautorzy. Pomocnicze mapy dawnych granic; licencja GPL-3.0.", sourceIncorporations:"Dokumentacja dawnych samodzielnych miejscowości", sourceIncorporationsNote:"Źródła dotyczące włączenia miejscowości do innych miast.",
+        empty:"Wpisz nazwę, aby rozpocząć wyszukiwanie.", noResults:"Brak wyników dla podanej nazwy.", refine:" Doprecyzuj nazwę.", shown:(n,total)=>`Wyświetlono ${n} z ${total} wyników.`, count:n=>`Wpisów: ${n}`, loading:"Wczytuję…", noData:"Brak danych", error:"Nie udało się wczytać bazy. Odśwież stronę, aby spróbować ponownie.", noAliases:"(brak innych nazw)", noValue:"(brak)", other:"inne", note:"notka", manualCopy:"Skopiuj ręcznie:", emailCopied:"Adres e-mail skopiowany.", emailManual:"Skopiuj adres e-mail:", searchLabel:"Nazwa lub lokalizacja miejscowości", placeholder:"Np. Wrocław, Breslau, Lemberg, Wilno, Fordon…", copyTitle:"Kopiuj widoczne wyniki", searchIn:"Szukaj w: ", contactTitle:"Kopiuj adres e-mail", menu:"Menu"
+      },
+      en: {
+        brandName:"Historical Place Names", supportLink:"Support development", moreAppsLink:"More Apps", contactBtn:"Contact Me", sourcesBtn:"Sources", sourcesHeading:"Sources", closeSourcesBtn:"Close",
+        pageHeading:"Place name search", pageIntro:"Search by a current or alternative name (historical or foreign-language). Locations help distinguish places with the same name.",
+        nameLabel:"Name", altLabel:"Other names", locLabel:"Location", clearBtn:"Clear", copyBtn:"Copy results",
+        sourcesIntro:"Data sources used in the database and reference materials for checking historical names:",
+        sourceGeoNames:"Place names, language variants, identifiers and coordinates. CC BY 4.0 license.", sourceKSNGTitle:"KSNG — Official list of Polish geographical names of the world", sourceKSNG:"Head Office of Geodesy and Cartography, 2019 edition.", sourceUkraine:"KSNG — Polish names of localities in Ukraine", sourceSGKPTitle:"Geographical Dictionary of the Kingdom of Poland", sourceSGKP:"Index and georeferencing by the Institute of History, Polish Academy of Sciences; Grzegorz Myrda.", sourceWikidata:"Polish name labels and linked identifiers. CC0 license.", sourceBorders:"André Ourednik and contributors. Historical border reference maps; GPL-3.0 license.", sourceIncorporations:"Documentation of formerly independent localities", sourceIncorporationsNote:"Sources documenting the incorporation of localities into other towns and cities.",
+        empty:"Enter a name to start searching.", noResults:"No results for this name.", refine:" Refine your search.", shown:(n,total)=>`Showing ${n} of ${total} results.`, count:n=>`Entries: ${n}`, loading:"Loading…", noData:"No data", error:"The database could not be loaded. Refresh the page to try again.", noAliases:"(no other names)", noValue:"(none)", other:"other names", note:"note", manualCopy:"Copy manually:", emailCopied:"Email address copied.", emailManual:"Copy the email address:", searchLabel:"Place name or location", placeholder:"E.g. Wrocław, Breslau, Lemberg, Wilno, Fordon…", copyTitle:"Copy visible results", searchIn:"Search in: ", contactTitle:"Copy email address", menu:"Menu"
+      }
+    };
+    const staticLabels = ["brandName","supportLink","moreAppsLink","contactBtn","sourcesBtn","sourcesHeading","closeSourcesBtn","pageHeading","pageIntro","nameLabel","altLabel","locLabel","clearBtn","copyBtn","sourcesIntro","sourceGeoNames","sourceKSNGTitle","sourceKSNG","sourceUkraine","sourceSGKPTitle","sourceSGKP","sourceWikidata","sourceBorders","sourceIncorporations","sourceIncorporationsNote"];
+    function applyLanguage(){
+      const t = ui[language];
+      document.documentElement.lang = language;
+      document.title = t.brandName;
+      for(const id of staticLabels) document.getElementById(id).textContent = t[id];
+      els.q.placeholder = t.placeholder;
+      els.q.setAttribute("aria-label", t.searchLabel);
+      els.clearBtn.title = t.clearBtn;
+      els.copyBtn.title = t.copyTitle;
+      document.getElementById("topNav").setAttribute("aria-label", t.menu);
+      document.getElementById("contactBtn").title = t.contactTitle;
+      document.getElementById("contactFeedback").textContent = contactCopied ? t.emailCopied : "";
+      for(const [id,key] of [["nameToggle","nameLabel"],["altToggle","altLabel"],["locToggle","locLabel"]]) document.getElementById(id).title = t.searchIn + t[key];
+      const button = document.getElementById("langBtn");
+      button.textContent = language === "pl" ? "EN" : "PL";
+      button.lang = language === "pl" ? "en" : "pl";
+      button.title = language === "pl" ? "Switch interface to English" : "Przełącz interfejs na polski";
+      button.setAttribute("aria-label", button.title);
+      els.metaPill.textContent = loadFailed ? t.noData : db.length ? t.count(db.length) : t.loading;
+      if(loadFailed) els.resultCount.textContent = t.error;
+      else search();
+    }
+    const searchIndex = new WeakMap();
+    const nameCollator = new Intl.Collator("pl");
 
     function norm(s){
-      return (s ?? "").toString().trim().replace(/\s+/g, " ").toLowerCase();
+      return (s ?? "").toString().normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").replace(/Ł/g, "L").trim().replace(/\s+/g, " ").toLowerCase();
     }
     function escapeHtml(str){
       return (str ?? "").toString()
@@ -389,28 +478,40 @@
     function highlight(text, query){
       if(!query) return escapeHtml(text);
       const t = (text ?? "").toString();
-      const nt = t.toLowerCase();
-      const nq = query.toLowerCase();
+      // Mapa indeksów zachowuje poprawne podświetlenie przy znakach złożonych.
+      let nt = "";
+      const positions = [];
+      let offset = 0;
+      for (const char of t){
+        const normalized = norm(char);
+        const part = /\s/u.test(char) ? " " : normalized;
+        for (const c of part){ nt += c; positions.push(offset); }
+        offset += char.length;
+      }
+      const nq = norm(query);
       const i = nt.indexOf(nq);
       if(i < 0) return escapeHtml(t);
-      const before = escapeHtml(t.slice(0, i));
-      const mid = escapeHtml(t.slice(i, i + query.length));
-      const after = escapeHtml(t.slice(i + query.length));
+      const start = positions[i];
+      const end = positions[i + nq.length] ?? t.length;
+      const before = escapeHtml(t.slice(0, start));
+      const mid = escapeHtml(t.slice(start, end));
+      const after = escapeHtml(t.slice(end));
       return `${before}<mark>${mid}</mark>${after}`;
     }
 
     function scoreEntry(e, q, flags){
-      const nName = norm(e.nazwa);
-      const nLoc = norm(e.lokalizacja);
-      const nAlt = (e.inne_nazwy || []).map(norm);
+      const cached = searchIndex.get(e);
+      const nName = cached?.name ?? norm(e.nazwa);
+      const nLoc = cached?.loc ?? norm(e.lokalizacja + " " + (e.status_miejsca?.obecnie_czesc || "") + " " + (e.status_miejsca?.opis || ""));
+      const nAlt = cached?.alts ?? (e.inne_nazwy || []).map(norm);
 
       let score = 0;
       const where = {name:false, alt:false, loc:false};
 
-      if(flags.name && nName.includes(q)){ score += 5; where.name = true; }
+      if(flags.name && nName.includes(q)){ score += nName === q ? 50 : 5; where.name = true; }
       if(flags.alt){
         for(const a of nAlt){
-          if(a.includes(q)){ score += 3; where.alt = true; break; }
+          if(a.includes(q)){ score = Math.max(score, a === q ? 40 : 3); where.alt = true; }
         }
       }
       if(flags.loc && nLoc.includes(q)){ score += 2; where.loc = true; }
@@ -431,11 +532,11 @@
         const locHtml  = highlight(e.lokalizacja, it.where.loc ? rawQuery : "");
 
         const alts = e.inne_nazwy || [];
-        const note = (e.notka || "").toString().trim();
+        const note = (e.status_miejsca?.opis || e.notka || "").toString().trim();
 
         const chips = alts.length
           ? alts.map(a => `<span class="chip">${highlight(a, it.where.alt ? rawQuery : "")}</span>`).join("")
-          : `<span class="chip" style="opacity:.75;">(brak innych nazw)</span>`;
+          : `<span class="chip" style="opacity:.75;">${ui[language].noAliases}</span>`;
 
         const noteHtml = note
           ? `<div class="note">${escapeHtml(note)}</div>`
@@ -470,6 +571,7 @@
       if(!q){
         // puste pole = nie pokazujemy listy całej bazy (żeby nie zamulać)
         render([], "");
+        els.resultCount.textContent = ui[language].empty;
         return;
       }
 
@@ -481,24 +583,31 @@
 
       hits.sort((a,b) => {
         if(b.score !== a.score) return b.score - a.score;
-        return norm(a.entry.nazwa).localeCompare(norm(b.entry.nazwa), "pl");
+        return nameCollator.compare(searchIndex.get(a.entry)?.name ?? norm(a.entry.nazwa), searchIndex.get(b.entry)?.name ?? norm(b.entry.nazwa));
       });
 
       const limited = hits.slice(0, 200);
       render(limited, rawQuery);
-      els.metaPill.textContent = `Wpisów: ${db.length}`;
+      els.resultCount.textContent = hits.length ? ui[language].shown(limited.length, hits.length) + (hits.length > limited.length ? ui[language].refine : "") : ui[language].noResults;
+      els.metaPill.textContent = ui[language].count(db.length);
     }
 
     async function init(){
       try{
-        const res = await fetch(DATA_URL, {cache:"no-store"});
-        if(!res.ok) throw new Error("fetch failed");
-        const json = await res.json();
-        db = Array.isArray(json?.miejscowosci) ? json.miejscowosci : [];
-        els.metaPill.textContent = `Wpisów: ${db.length}`;
+        if(!Array.isArray(globalThis.MIEJSCOWOSCI)) throw new Error("Brak pliku Dane/miejscowosci.js");
+        const entries = globalThis.MIEJSCOWOSCI.map(([nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id]) => ({nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id}));
+        const nameKey = n => n.normalize("NFC").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().toLowerCase();
+        db = entries.filter(e =>
+          (e.inne_nazwy || []).some(n => typeof n === "string" && nameKey(n) && nameKey(n) !== nameKey(e.nazwa))
+        );
+        for(const e of db) searchIndex.set(e, { name: norm(e.nazwa), loc: norm(e.lokalizacja + " " + (e.status_miejsca?.obecnie_czesc || "") + " " + (e.status_miejsca?.opis || "")), alts: (e.inne_nazwy || []).map(norm) });
+        loadFailed = false;
+        els.metaPill.textContent = ui[language].count(db.length);
+        search();
       } catch (err){
-        // Cicho: żadnych komunikatów na ekranie
-        els.metaPill.textContent = "Brak danych";
+        loadFailed = true;
+        els.metaPill.textContent = ui[language].noData;
+        els.resultCount.textContent = ui[language].error;
         els.metaPill.style.borderColor = "rgba(251,191,36,0.35)";
         console.error(err);
       }
@@ -509,15 +618,15 @@
         return; // cicho
       }
       const lines = lastRendered.map(e => {
-        const alts = (e.inne_nazwy || []).join(", ") || "(brak)";
-        const note = (e.notka || "").toString().trim();
-        return `${e.nazwa} — ${e.lokalizacja} | inne: ${alts}${note ? " | notka: " + note : ""}`;
+        const alts = (e.inne_nazwy || []).join(", ") || ui[language].noValue;
+        const note = (e.status_miejsca?.opis || e.notka || "").toString().trim();
+        return `${e.nazwa} — ${e.lokalizacja} | ${ui[language].other}: ${alts}${note ? " | " + ui[language].note + ": " + note : ""}`;
       }).join("\n");
 
       try{
         await navigator.clipboard.writeText(lines);
       } catch {
-        window.prompt("Skopiuj ręcznie:", lines);
+        window.prompt(ui[language].manualCopy, lines);
       }
     }
 
@@ -531,18 +640,42 @@
       els.q.value = "";
       els.q.focus();
       render([], "");
+      els.resultCount.textContent = ui[language].empty;
     });
 
     els.copyBtn.addEventListener("click", copyResults);
+    document.getElementById("langBtn").addEventListener("click", () => {
+      language = language === "pl" ? "en" : "pl";
+      try { localStorage.setItem("interface-language", language); } catch {}
+      applyLanguage();
+    });
+    document.getElementById("contactBtn").addEventListener("click", async () => {
+      const email = "mailbiznesowypike@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        contactCopied = true;
+        document.getElementById("contactFeedback").textContent = ui[language].emailCopied;
+      } catch { window.prompt(ui[language].emailManual, email); }
+    });
+    const sourcesDialog = document.getElementById("sourcesDialog");
+    document.getElementById("sourcesBtn").addEventListener("click", () => sourcesDialog.showModal());
+    document.getElementById("closeSourcesBtn").addEventListener("click", () => sourcesDialog.close());
+    sourcesDialog.addEventListener("click", e => { if(e.target === sourcesDialog) {
+      const rect = sourcesDialog.getBoundingClientRect();
+      if(e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) sourcesDialog.close();
+    }});
 
     // Esc czyści
     document.addEventListener("keydown", (e) => {
-      if(e.key === "Escape"){
+      if(e.key === "Escape" && !sourcesDialog.open){
         els.q.value = "";
         render([], "");
+        els.resultCount.textContent = ui[language].empty;
       }
     });
 
+    try { if(localStorage.getItem("interface-language") === "en") language = "en"; } catch {}
+    applyLanguage();
     init();
   </script>
 </body>
