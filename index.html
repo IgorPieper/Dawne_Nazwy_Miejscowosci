@@ -445,7 +445,7 @@
       <li><a href="https://atlas.ihpan.edu.pl/pastmaps/" target="_blank" rel="noopener noreferrer" id="sourcePastMaps">Mapy z przeszłością</a><small id="sourcePastMapsNote">Nazwy z indeksów map Gaula/Raczyńskiego, Chrzanowskiego i WIG.</small></li>
     </ul>
   </dialog>
-  <script src="Dane/miejscowosci.js?v=50e4dfbeaae0"></script>
+  <script src="Dane/miejscowosci.js?v=ccf13b50a4cf"></script>
   <script>
 
     const els = {
@@ -472,7 +472,7 @@
         sourceAHP:"Atlas historyczny Polski XVI w.", sourceAHPNote:"Nazwy i położenie miejscowości, AHP 2.0, IH PAN. Dane CC BY 4.0.", sourcePastMaps:"Mapy z przeszłością", sourcePastMapsNote:"Nazwy z indeksów map Gaula/Raczyńskiego, Chrzanowskiego i WIG.",
         historyLabel:"Lokalizacja historyczna", municipality:"gmina", sourcePRNG:"Przypisania współczesnych gmin w Polsce.", sourceAtlas:"Dawne granice administracyjne. Dane CC BY 4.0.",
         brandName:"Dawne Nazwy Miejscowości", supportLink:"Wesprzyj rozwój", moreAppsLink:"Więcej Aplikacji", contactBtn:"Contact Me", sourcesBtn:"Źródła", sourcesHeading:"Źródła", closeSourcesBtn:"Zamknij",
-        pageHeading:"Wyszukiwarka nazw miejscowości", pageIntro:"Szukaj po nazwie obecnej albo innej (dawnej/obcojęzycznej). Wyniki pokazują lokalizację, żeby nie mylić miejsc o tej samej nazwie.",
+        pageHeading:"Wyszukiwarka nazw miejscowości", pageIntro:"Szukaj po polskiej, dawnej lub obcojęzycznej nazwie miejscowości.", missingPolishName:"Brak potwierdzonej polskiej nazwy", kashubian:"kaszubski",
         nameLabel:"Nazwa", altLabel:"Inne nazwy", locLabel:"Lokalizacja", clearBtn:"Wyczyść", copyBtn:"Kopiuj wyniki",
         sourcesIntro:"Źródła danych wykorzystywane w bazie oraz materiały do weryfikacji nazw historycznych:",
         sourceGeoNames:"Nazwy, warianty językowe, identyfikatory i współrzędne miejscowości. Licencja CC BY 4.0.", sourceKSNGTitle:"KSNG — Urzędowy wykaz polskich nazw geograficznych świata", sourceKSNG:"Główny Urząd Geodezji i Kartografii, wydanie 2019.", sourceUkraine:"KSNG — polskie nazwy miejscowości Ukrainy", sourceSGKPTitle:"Słownik geograficzny Królestwa Polskiego", sourceSGKP:"Indeks i georeferencja Instytutu Historii PAN; Grzegorz Myrda.", sourceWikidata:"Polskie etykiety nazw i powiązania identyfikatorów. Licencja CC0.", sourceBorders:"André Ourednik i współautorzy. Pomocnicze mapy dawnych granic; licencja GPL-3.0.", sourceIncorporations:"Dokumentacja dawnych samodzielnych miejscowości", sourceIncorporationsNote:"Źródła dotyczące włączenia miejscowości do innych miast.",
@@ -483,7 +483,7 @@
         sourceAHP:"Historical Atlas of Poland, 16th century", sourceAHPNote:"Place names and locations, AHP 2.0, Institute of History, Polish Academy of Sciences. CC BY 4.0 data.", sourcePastMaps:"Maps with the Past", sourcePastMapsNote:"Names from the Gaul/Raczyński, Chrzanowski and WIG map indexes.",
         historyLabel:"Historical location", municipality:"municipality", sourcePRNG:"Current municipalities in Poland.", sourceAtlas:"Historical administrative boundaries. CC BY 4.0 data.",
         brandName:"Historical Place Names", supportLink:"Support development", moreAppsLink:"More Apps", contactBtn:"Contact Me", sourcesBtn:"Sources", sourcesHeading:"Sources", closeSourcesBtn:"Close",
-        pageHeading:"Place name search", pageIntro:"Search by a current or alternative name (historical or foreign-language). Locations help distinguish places with the same name.",
+        pageHeading:"Place name search", pageIntro:"Search by Polish, historical or foreign-language place name.", missingPolishName:"No documented Polish name", kashubian:"Kashubian",
         nameLabel:"Name", altLabel:"Other names", locLabel:"Location", clearBtn:"Clear", copyBtn:"Copy results",
         sourcesIntro:"Data sources used in the database and reference materials for checking historical names:",
         sourceGeoNames:"Place names, language variants, identifiers and coordinates. CC BY 4.0 license.", sourceKSNGTitle:"KSNG — Official list of Polish geographical names of the world", sourceKSNG:"Head Office of Geodesy and Cartography, 2019 edition.", sourceUkraine:"KSNG — Polish names of localities in Ukraine", sourceSGKPTitle:"Geographical Dictionary of the Kingdom of Poland", sourceSGKP:"Index and georeferencing by the Institute of History, Polish Academy of Sciences; Grzegorz Myrda.", sourceWikidata:"Polish name labels and linked identifiers. CC0 license.", sourceBorders:"André Ourednik and contributors. Historical border reference maps; GPL-3.0 license.", sourceIncorporations:"Documentation of formerly independent localities", sourceIncorporationsNote:"Sources documenting the incorporation of localities into other towns and cities.",
@@ -588,7 +588,7 @@
       const svg = globalThis.FLAGI?.[country];
       if(!svg) return "";
       const label = nameLanguage
-        ? displayNames[language].language?.of(nameLanguage === "hyw" ? "hy" : nameLanguage) ?? nameLanguage
+        ? nameLanguage === "csb" ? ui[language].kashubian : displayNames[language].language?.of(nameLanguage === "hyw" ? "hy" : nameLanguage) ?? nameLanguage
         : displayNames[language].region?.of(country) ?? country;
       const alt = escapeHtml(label);
       return `<img class="flag" width="20" height="15" src="data:image/svg+xml;base64,${svg}" alt="${alt}" title="${alt}">`;
@@ -607,18 +607,23 @@
         const card = document.createElement("div");
         card.className = "cardItem";
 
-        const nameHtml = highlight(e.nazwa, it.where.name ? rawQuery : "");
+        const nameHtml = e.brak_polskiej_nazwy ? ui[language].missingPolishName
+          : highlight(e.nazwa, it.where.name ? rawQuery : "");
         const locText = `${flag(e.kraj)}<span>${highlight(currentLocation(e), it.where.loc ? rawQuery : "")}</span>`;
         const locHtml = e.lokalizacje_historyczne.length
           ? `<details class="loc"${it.where.history ? " open" : ""}><summary class="location-line">${locText}<span class="location-arrow" aria-hidden="true"></span></summary><ul class="history-list" aria-label="${ui[language].historyLabel}">${e.lokalizacje_historyczne
               .map(location => `<li>${highlight(location, it.where.history ? rawQuery : "")}</li>`).join("")}</ul></details>`
           : `<div class="loc location-line">${locText}</div>`;
 
-        const alts = e.inne_nazwy || [];
+        const alts = e.brak_polskiej_nazwy ? [e.nazwa, ...e.inne_nazwy] : e.inne_nazwy;
         const note = (e.status_miejsca?.opis || e.notka || "").toString().trim();
 
         const chips = alts.length
-          ? alts.map((a, i) => `<span class="chip">${nameFlag(e.jezyki[i + 1])}<span>${highlight(a, it.where.alt ? rawQuery : "")}</span></span>`).join("")
+          ? alts.map((a, i) => {
+            const sourceName = e.brak_polskiej_nazwy && i === 0;
+            const match = it.where.alt || (sourceName && it.where.name);
+            return `<span class="chip">${nameFlag(e.jezyki[e.brak_polskiej_nazwy ? i : i + 1])}<span>${highlight(a, match ? rawQuery : "")}</span></span>`;
+          }).join("")
           : `<span class="chip" style="opacity:.75;">${ui[language].noAliases}</span>`;
 
         const noteHtml = note
@@ -626,7 +631,7 @@
           : "";
 
         card.innerHTML = `
-          <p class="name">${nameFlag(e.jezyki[0])}<span>${nameHtml}</span></p>
+          <p class="name"><span>${nameHtml}</span></p>
           ${locHtml}
           <div class="chips">${chips}</div>
           ${noteHtml}
@@ -679,8 +684,8 @@
       try{
         if(!Array.isArray(globalThis.MIEJSCOWOSCI)) throw new Error("Brak pliku Dane/miejscowosci.js");
         const history = globalThis.LOKALIZACJE_HISTORYCZNE ?? [];
-        const entries = globalThis.MIEJSCOWOSCI.map(([nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id, gmina, historyIds, kraj, jezyki = []]) => (
-          {nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id, gmina, kraj, jezyki, lokalizacje_historyczne: (historyIds ?? []).map(id => history[id])}
+        const entries = globalThis.MIEJSCOWOSCI.map(([nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id, gmina, historyIds, kraj, jezyki, brak_polskiej_nazwy]) => (
+          {nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id, gmina, kraj, jezyki: jezyki ?? [], brak_polskiej_nazwy, lokalizacje_historyczne: (historyIds ?? []).map(id => history[id])}
         ));
         const nameKey = n => n.normalize("NFC").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().toLowerCase();
         db = entries.filter(e =>

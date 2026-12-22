@@ -41,7 +41,8 @@ export function prussianRegency(name) {
 
 function hierarchy(row) {
   let { panstwo, kraj_zwiazkowy, region, prowincja, gubernia, departament, rejencja, wojewodztwo,
-    obwod, powiat, gmina, parafia, inna_jednostka: other, uwaga } = row;
+    komturstwo, ziemia, kasztelania, starostwo, wojtostwo, prokuratoria, obwod, powiat, gmina, parafia,
+    inna_jednostka: other, uwaga } = row;
 
   if (kingdoms.has(region)) {
     panstwo ??= region;
@@ -80,7 +81,7 @@ function hierarchy(row) {
     rejencja = pruska.rejencja;
     prowincja ??= pruska.prowincja;
     panstwo ??= germanEmpire;
-    kraj_zwiazkowy ??= kingdomOfPrussia;
+    if (panstwo === germanEmpire) kraj_zwiazkowy ??= kingdomOfPrussia;
   }
   if (row.zrodlo === 'a__1900_wielkie_ksiestwo_poznanskie_kreis_4326') {
     powiat = ({ Posen:'Poznań', Bromberg:'Bydgoszcz' })[powiat] ?? powiat;
@@ -100,7 +101,9 @@ function hierarchy(row) {
   return [
     ['panstwo', panstwo], ['kraj', kraj_zwiazkowy], ['region', region],
     ['prowincja', prowincja], ['gubernia', gubernia], ['departament', departament],
-    ['rejencja', rejencja], ['woj.', wojewodztwo], ['obwód', obwod],
+    ['rejencja', rejencja], ['woj.', wojewodztwo], ['komturstwo', komturstwo], ['ziemia', ziemia],
+    ['kasztelania', kasztelania], ['starostwo', starostwo], ['wójtostwo', wojtostwo],
+    ['prokuratoria', prokuratoria], ['obwód', obwod],
     ['jednostka', other && /^(?:księstwo|ziemia|starostwo|miasto stołeczne)\b/i.test(other) ? other : null],
     ['pow.', powiat], ['gmina', gmina],
     ['inna', other && !/^(?:księstwo|ziemia|starostwo|miasto stołeczne)\b/i.test(other) ? other : null],

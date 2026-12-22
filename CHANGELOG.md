@@ -1,9 +1,9 @@
 # Wersja 3.0
 
-- Baza zawiera 47 460 miejscowości.
-- Historie lokalizacji rozwijają się pod obecną lokalizacją. Jednostki są uporządkowane od największej do najmniejszej, a przy powtórzeniach wyświetla się pełniejszy wpis.
-- Uzupełniono dawne podziały pruskie i rosyjskie oraz dane o gminach i miejscowościach z Atlasu Fontium.
-- Flagi państw i języków nazw są domyślnie wyłączone. Można je włączyć opcją „Flagi”.
+- **Większa baza miejscowości.** Wyszukiwarka obejmuje 47 460 miejscowości, o ponad 16 tys. więcej niż w wersji 2.0. Doszły dawne nazwy z Atlasu historycznego Polski XVI w. i portalu Mapy z przeszłością, także z terenów dzisiejszej Litwy, Białorusi i Ukrainy.
+- **Współczesne gminy.** W wynikach można sprawdzić gminę tam, gdzie udało się potwierdzić przypisanie. Pomaga to odróżnić miejscowości o tej samej nazwie.
+- **Dawna przynależność administracyjna.** Strzałka przy lokalizacji rozwija dawne województwa, powiaty, gminy i inne jednostki, m.in. pruskie rejencje i rosyjskie gubernie. Opcja „Lokalizacja” pozwala wyszukiwać także po tych jednostkach.
+- **Flagi państw i języków nazw.** Opcja „Flagi” pokazuje dzisiejsze państwo przy lokalizacji i język przy rozpoznanych nazwach obcojęzycznych.
 
 # Wersja 2.0 — 2026-12-06
 

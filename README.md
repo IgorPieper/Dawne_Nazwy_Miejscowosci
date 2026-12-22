@@ -2,6 +2,8 @@
 
 🌍 Strona projektu: https://igorpieper.github.io/Dawne_Nazwy_Miejscowosci/
 
+[Zasady nazw, lokalizacji i flag](ZASADY.md)
+
 **Dawne Nazwy Miejscowości** to otwarty, prosty w użyciu projekt, którego celem jest ułatwienie identyfikacji miejscowości występujących w dawnych dokumentach, aktach archiwalnych i źródłach historycznych.
 
 Projekt powstał z bardzo praktycznej potrzeby.
@@ -59,7 +61,7 @@ Format jest celowo **prosty i jednoznaczny**:
 }
 ```
 
-* `nazwa` – obecna, oficjalna nazwa miejscowości
+* `nazwa` – współczesna polska nazwa albo ostatnia udokumentowana polska nazwa. Przy braku potwierdzenia rekord zachowuje nazwę źródłową, a karta sygnalizuje brak polskiej nazwy.
 * `lokalizacja` – opis administracyjny pozwalający jednoznacznie ją zidentyfikować
 * `inne_nazwy` – dawne, historyczne lub obcojęzyczne nazwy
 * `notka` – dodatkowa informacja
@@ -71,6 +73,8 @@ Współczesne gminy dopasowano do polskich miejscowości na podstawie [PRNG GUGi
 Historyczne jednostki przypisano według warstw [Atlas Fontium](https://atlasfontium.pl/historyczne-podzialy-administracyjno-polityczne/) (IH PAN, CC BY 4.0), [Internetowego Atlasu Polski Niepodległej](https://atlas1918.ihpan.edu.pl/), indeksu SGKP oraz wybranych aktów i opracowań. Rekordy przestrzenne opisują położenie punktu miejscowości względem granic źródłowych. Przy granicach pomijano przypisania wrażliwe na przesunięcie punktu. Szczegóły źródeł zawiera `metadane.zrodla` w pełnej bazie.
 
 Historyczne gminy uzupełniono z rozporządzeń z 1934 r., uchwał wojewódzkich wprowadzających podział od 1973 r. oraz skorowidza WUS dla dawnego województwa wrocławskiego. Nazwy z wykazów porównano z danymi miejscowości i odpowiednim powiatem. Niejednoznaczne dopasowania pominięto.
+
+Podziały z okresu 49 województw dopasowano na podstawie wykazów [z 1975 r.](https://eli.gov.pl/eli/DU/1975/92/ogl) i [z 1996 r.](https://eli.gov.pl/eli/DU/1996/612/ogl), porównanych także z [wykazem gmin na 1 stycznia 1999 r.](https://eli.gov.pl/eli/DU/1998/603/ogl). Lokalizacje z wcześniejszego podziału uzupełniono m.in. dla siedzib powiatów z 1973 r. Przynależność miejscowości na podstawie gminy jest przypisaniem do jednostki z wykazu, z zachowaniem stanu źródłowego w danych.
 
 Dawne lokalizacje są wyświetlane od państwa do najmniejszej dostępnej jednostki. Krótsze ścieżki zawarte w bardziej szczegółowych są pomijane na kartach. Różne jednostki tego samego szczebla, np. dwa kolejne województwa, zachowują osobne wpisy.
 
@@ -86,7 +90,7 @@ Po edycji pełnej bazy uruchom `node Pomocnicze/zapisz-dane-strony.mjs`, aby wyg
 
 Repozytorium zawiera prostą stronę WWW działającą **w 100% w przeglądarce** (bez serwera), która pozwala:
 
-* wyszukiwać po nazwie obecnej
+* wyszukiwać po głównej polskiej nazwie, także gdy jest historyczna
 * wyszukiwać po nazwach dawnych / obcych
 * wyszukiwać po współczesnych i historycznych jednostkach za pomocą przełącznika „Lokalizacja”
 * rozwijać listę dawnych lokalizacji strzałką obok lokalizacji na karcie
@@ -94,7 +98,7 @@ Repozytorium zawiera prostą stronę WWW działającą **w 100% w przeglądarce*
 
 Strona została zaprojektowana tak, aby była **czytelna również dla osób nietechnicznych**.
 
-Flagi są grafikami SVG z [flag-icons](https://flagicons.lipis.dev/) (MIT). Oznaczenia języków nazw wykorzystują [dane GeoNames](https://www.geonames.org/manual.html) i zweryfikowane nazwy historyczne. Przełącznik „Flagi” steruje ich widocznością.
+Flagi są grafikami SVG. Flagi państw pochodzą z [flag-icons](https://flagicons.lipis.dev/) (MIT), a czarno-żółta flaga Kaszub oznacza nazwy kaszubskie. Oznaczenia języków wykorzystują [GeoNames](https://www.geonames.org/manual.html), [rejestr nazw w językach mniejszości](https://www.gov.pl/web/mniejszosci-narodowe-i-etniczne/rejestr-gmin-na-ktorych-obszarze-sa-uzywane-nazwy-w-jezyku-mniejszosci2) i [wykaz dawnych niemieckich nazw miejscowości](https://de.wikipedia.org/wiki/Liste_deutscher_Bezeichnungen_polnischer_Orte) (CC BY-SA 4.0). Przełącznik „Flagi” steruje ich widocznością.
 
 ---
 
