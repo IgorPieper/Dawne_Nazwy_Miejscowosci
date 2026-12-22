@@ -1,3 +1,10 @@
+# Wersja 3.0
+
+- Baza zawiera 47 460 miejscowości.
+- Historie lokalizacji rozwijają się pod obecną lokalizacją. Jednostki są uporządkowane od największej do najmniejszej, a przy powtórzeniach wyświetla się pełniejszy wpis.
+- Uzupełniono dawne podziały pruskie i rosyjskie oraz dane o gminach i miejscowościach z Atlasu Fontium.
+- Flagi państw i języków nazw są domyślnie wyłączone. Można je włączyć opcją „Flagi”.
+
 # Wersja 2.0 — 2026-12-06
 
 - Baza zawiera 30 701 miejscowości i 78 395 nazw alternatywnych.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="application-version" content="2.0" />
+  <meta name="application-version" content="3.0" />
 
   <title>Dawne Nazwy Miejscowości</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -240,7 +240,8 @@
       user-select:none;
       cursor:pointer;
     }
-    .toggle input{ display:none; }
+    .toggle input{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .toggle:focus-within{ outline:2px solid currentColor; outline-offset:3px; }
 
     .dot{
       width: 10px; height: 10px; border-radius:999px;
@@ -270,6 +271,9 @@
     @media (min-width: 820px){ .cardItem{ grid-column: span 6; } }
 
     .name{
+      display:flex;
+      align-items:baseline;
+      gap:6px;
       font-weight: 900;
       letter-spacing: -0.02em;
       font-size: 18px;
@@ -283,11 +287,42 @@
       font-size: 13px;
     }
 
+    .location-line{ display:flex; align-items:baseline; gap:6px; }
+    summary.location-line{ cursor:pointer; width:fit-content; max-width:100%; list-style:none; }
+    summary.location-line::-webkit-details-marker{ display:none; }
+    summary.location-line:focus-visible{ outline:2px solid currentColor; outline-offset:4px; border-radius:2px; }
+    .location-arrow{
+      flex:none;
+      align-self:center;
+      width:7px;
+      height:7px;
+      margin-inline:2px 6px;
+      border-right:2px solid currentColor;
+      border-bottom:2px solid currentColor;
+      transform:translateY(-2px) rotate(45deg);
+    }
+    .loc[open] .location-arrow{ transform:translateY(2px) rotate(225deg); }
+    .history-list{ margin:6px 0 0; padding-inline-start:20px; line-height:1.5; }
+    .history-list li + li{ margin-top:4px; }
+    .flag{
+      display:block;
+      flex:none;
+      align-self:baseline;
+      width:20px;
+      height:15px;
+      object-fit:contain;
+      border-radius:2px;
+      box-shadow:0 0 0 1px var(--border);
+      transform:translateY(2px);
+    }
+    .hide-flags .flag{ display:none; }
+
     .chips{ margin-top: 12px; display:flex; flex-wrap: wrap; gap: 8px; }
 
     .chip{
       display:inline-flex;
       align-items:center;
+      gap:6px;
       padding: 7px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -295,6 +330,7 @@
       font-size: 13px;
       color: var(--text);
     }
+    .chip .flag{ align-self:center; transform:none; }
     @media (prefers-color-scheme: light){
       .chip{ background: rgba(255,255,255,0.65); }
     }
@@ -374,6 +410,11 @@
               <span class="dot" aria-hidden="true"></span>
               <span id="locLabel">Lokalizacja</span>
             </label>
+            <label class="toggle" id="flagsToggle" title="Pokaż flagi">
+              <input id="tFlags" type="checkbox" autocomplete="off" />
+              <span class="dot" aria-hidden="true"></span>
+              <span id="flagsLabel">Flagi</span>
+            </label>
           </div>
 
           <button class="btn" id="copyBtn" title="Kopiuj widoczne wyniki">Kopiuj wyniki</button>
@@ -398,9 +439,13 @@
       <li><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a><small id="sourceWikidata">Polskie etykiety nazw i powiązania identyfikatorów. Licencja CC0.</small></li>
       <li><a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener noreferrer">Historical Basemaps</a><small id="sourceBorders">André Ourednik i współautorzy. Pomocnicze mapy dawnych granic; licencja GPL-3.0.</small></li>
       <li><a href="Dane/dawne-samodzielne.json" target="_blank" rel="noopener" id="sourceIncorporations">Dokumentacja dawnych samodzielnych miejscowości</a><small id="sourceIncorporationsNote">Źródła dotyczące włączenia miejscowości do innych miast.</small></li>
+      <li><a href="https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-nazw-geograficznych-prng/" target="_blank" rel="noopener noreferrer">PRNG (GUGiK)</a><small id="sourcePRNG">Przypisania współczesnych gmin w Polsce.</small></li>
+      <li><a href="https://atlasfontium.pl/historyczne-podzialy-administracyjno-polityczne/" target="_blank" rel="noopener noreferrer">Atlas Fontium (IH PAN)</a><small id="sourceAtlas">Dawne granice administracyjne. Dane CC BY 4.0.</small></li>
+      <li><a href="https://data.atlasfontium.pl/documents/202/" target="_blank" rel="noopener noreferrer" id="sourceAHP">Atlas historyczny Polski XVI w.</a><small id="sourceAHPNote">Nazwy i położenie miejscowości, AHP 2.0, IH PAN. Dane CC BY 4.0.</small></li>
+      <li><a href="https://atlas.ihpan.edu.pl/pastmaps/" target="_blank" rel="noopener noreferrer" id="sourcePastMaps">Mapy z przeszłością</a><small id="sourcePastMapsNote">Nazwy z indeksów map Gaula/Raczyńskiego, Chrzanowskiego i WIG.</small></li>
     </ul>
   </dialog>
-  <script src="Dane/miejscowosci.js?v=90155b62e40d"></script>
+  <script src="Dane/miejscowosci.js?v=50e4dfbeaae0"></script>
   <script>
 
     const els = {
@@ -410,6 +455,7 @@
       tName: document.getElementById("tName"),
       tAlt: document.getElementById("tAlt"),
       tLoc: document.getElementById("tLoc"),
+      tFlags: document.getElementById("tFlags"),
       clearBtn: document.getElementById("clearBtn"),
       copyBtn: document.getElementById("copyBtn"),
       resultCount: document.getElementById("resultCount")
@@ -422,6 +468,9 @@
     let contactCopied = false;
     const ui = {
       pl: {
+        flagsLabel:"Flagi", flagsTitle:"Pokaż flagi", locationTitle:"Szukaj w lokalizacji obecnej i historycznej",
+        sourceAHP:"Atlas historyczny Polski XVI w.", sourceAHPNote:"Nazwy i położenie miejscowości, AHP 2.0, IH PAN. Dane CC BY 4.0.", sourcePastMaps:"Mapy z przeszłością", sourcePastMapsNote:"Nazwy z indeksów map Gaula/Raczyńskiego, Chrzanowskiego i WIG.",
+        historyLabel:"Lokalizacja historyczna", municipality:"gmina", sourcePRNG:"Przypisania współczesnych gmin w Polsce.", sourceAtlas:"Dawne granice administracyjne. Dane CC BY 4.0.",
         brandName:"Dawne Nazwy Miejscowości", supportLink:"Wesprzyj rozwój", moreAppsLink:"Więcej Aplikacji", contactBtn:"Contact Me", sourcesBtn:"Źródła", sourcesHeading:"Źródła", closeSourcesBtn:"Zamknij",
         pageHeading:"Wyszukiwarka nazw miejscowości", pageIntro:"Szukaj po nazwie obecnej albo innej (dawnej/obcojęzycznej). Wyniki pokazują lokalizację, żeby nie mylić miejsc o tej samej nazwie.",
         nameLabel:"Nazwa", altLabel:"Inne nazwy", locLabel:"Lokalizacja", clearBtn:"Wyczyść", copyBtn:"Kopiuj wyniki",
@@ -430,6 +479,9 @@
         empty:"Wpisz nazwę, aby rozpocząć wyszukiwanie.", noResults:"Brak wyników dla podanej nazwy.", refine:" Doprecyzuj nazwę.", shown:(n,total)=>`Wyświetlono ${n} z ${total} wyników.`, count:n=>`Wpisów: ${n}`, loading:"Wczytuję…", noData:"Brak danych", error:"Nie udało się wczytać bazy. Odśwież stronę, aby spróbować ponownie.", noAliases:"(brak innych nazw)", noValue:"(brak)", other:"inne", note:"notka", manualCopy:"Skopiuj ręcznie:", emailCopied:"Adres e-mail skopiowany.", emailManual:"Skopiuj adres e-mail:", searchLabel:"Nazwa lub lokalizacja miejscowości", placeholder:"Np. Wrocław, Breslau, Lemberg, Wilno, Fordon…", copyTitle:"Kopiuj widoczne wyniki", searchIn:"Szukaj w: ", contactTitle:"Kopiuj adres e-mail", menu:"Menu"
       },
       en: {
+        flagsLabel:"Flags", flagsTitle:"Show flags", locationTitle:"Search current and historical locations",
+        sourceAHP:"Historical Atlas of Poland, 16th century", sourceAHPNote:"Place names and locations, AHP 2.0, Institute of History, Polish Academy of Sciences. CC BY 4.0 data.", sourcePastMaps:"Maps with the Past", sourcePastMapsNote:"Names from the Gaul/Raczyński, Chrzanowski and WIG map indexes.",
+        historyLabel:"Historical location", municipality:"municipality", sourcePRNG:"Current municipalities in Poland.", sourceAtlas:"Historical administrative boundaries. CC BY 4.0 data.",
         brandName:"Historical Place Names", supportLink:"Support development", moreAppsLink:"More Apps", contactBtn:"Contact Me", sourcesBtn:"Sources", sourcesHeading:"Sources", closeSourcesBtn:"Close",
         pageHeading:"Place name search", pageIntro:"Search by a current or alternative name (historical or foreign-language). Locations help distinguish places with the same name.",
         nameLabel:"Name", altLabel:"Other names", locLabel:"Location", clearBtn:"Clear", copyBtn:"Copy results",
@@ -443,7 +495,7 @@
       const t = ui[language];
       document.documentElement.lang = language;
       document.title = t.brandName;
-      for(const id of staticLabels) document.getElementById(id).textContent = t[id];
+      for(const id of [...staticLabels, "flagsLabel", "sourcePRNG", "sourceAtlas", "sourceAHP", "sourceAHPNote", "sourcePastMaps", "sourcePastMapsNote"]) document.getElementById(id).textContent = t[id];
       els.q.placeholder = t.placeholder;
       els.q.setAttribute("aria-label", t.searchLabel);
       els.clearBtn.title = t.clearBtn;
@@ -451,7 +503,9 @@
       document.getElementById("topNav").setAttribute("aria-label", t.menu);
       document.getElementById("contactBtn").title = t.contactTitle;
       document.getElementById("contactFeedback").textContent = contactCopied ? t.emailCopied : "";
-      for(const [id,key] of [["nameToggle","nameLabel"],["altToggle","altLabel"],["locToggle","locLabel"]]) document.getElementById(id).title = t.searchIn + t[key];
+      for(const [id,key] of [["nameToggle","nameLabel"],["altToggle","altLabel"]]) document.getElementById(id).title = t.searchIn + t[key];
+      document.getElementById("locToggle").title = t.locationTitle;
+      document.getElementById("flagsToggle").title = t.flagsTitle;
       const button = document.getElementById("langBtn");
       button.textContent = language === "pl" ? "EN" : "PL";
       button.lang = language === "pl" ? "en" : "pl";
@@ -463,6 +517,12 @@
     }
     const searchIndex = new WeakMap();
     const nameCollator = new Intl.Collator("pl");
+    const displayNames = Object.fromEntries(["pl", "en"].map(locale => [locale,
+      typeof Intl.DisplayNames === "function" ? {
+        region: new Intl.DisplayNames(locale, {type:"region"}),
+        language: new Intl.DisplayNames(locale, {type:"language"})
+      } : {}
+    ]));
 
     function norm(s){
       return (s ?? "").toString().normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").replace(/Ł/g, "L").trim().replace(/\s+/g, " ").toLowerCase();
@@ -500,13 +560,10 @@
     }
 
     function scoreEntry(e, q, flags){
-      const cached = searchIndex.get(e);
-      const nName = cached?.name ?? norm(e.nazwa);
-      const nLoc = cached?.loc ?? norm(e.lokalizacja + " " + (e.status_miejsca?.obecnie_czesc || "") + " " + (e.status_miejsca?.opis || ""));
-      const nAlt = cached?.alts ?? (e.inne_nazwy || []).map(norm);
+      const { name: nName, loc: nLoc, alts: nAlt, history } = searchIndex.get(e);
 
       let score = 0;
-      const where = {name:false, alt:false, loc:false};
+      const where = {name:false, alt:false, loc:false, history:false};
 
       if(flags.name && nName.includes(q)){ score += nName === q ? 50 : 5; where.name = true; }
       if(flags.alt){
@@ -514,9 +571,31 @@
           if(a.includes(q)){ score = Math.max(score, a === q ? 40 : 3); where.alt = true; }
         }
       }
-      if(flags.loc && nLoc.includes(q)){ score += 2; where.loc = true; }
+      if(flags.loc){
+        where.loc = nLoc.includes(q);
+        where.history = history.some(location => location.includes(q));
+        if(where.loc || where.history) score += 2;
+      }
 
       return {score, where};
+    }
+
+    function currentLocation(e){
+      return e.gmina ? `${e.lokalizacja}, ${ui[language].municipality} ${e.gmina}` : e.lokalizacja;
+    }
+
+    function flag(country, nameLanguage){
+      const svg = globalThis.FLAGI?.[country];
+      if(!svg) return "";
+      const label = nameLanguage
+        ? displayNames[language].language?.of(nameLanguage === "hyw" ? "hy" : nameLanguage) ?? nameLanguage
+        : displayNames[language].region?.of(country) ?? country;
+      const alt = escapeHtml(label);
+      return `<img class="flag" width="20" height="15" src="data:image/svg+xml;base64,${svg}" alt="${alt}" title="${alt}">`;
+    }
+
+    function nameFlag(nameLanguage){
+      return flag(globalThis.PANSTWA_JEZYKOW?.[nameLanguage], nameLanguage);
     }
 
     function render(items, rawQuery){
@@ -529,13 +608,17 @@
         card.className = "cardItem";
 
         const nameHtml = highlight(e.nazwa, it.where.name ? rawQuery : "");
-        const locHtml  = highlight(e.lokalizacja, it.where.loc ? rawQuery : "");
+        const locText = `${flag(e.kraj)}<span>${highlight(currentLocation(e), it.where.loc ? rawQuery : "")}</span>`;
+        const locHtml = e.lokalizacje_historyczne.length
+          ? `<details class="loc"${it.where.history ? " open" : ""}><summary class="location-line">${locText}<span class="location-arrow" aria-hidden="true"></span></summary><ul class="history-list" aria-label="${ui[language].historyLabel}">${e.lokalizacje_historyczne
+              .map(location => `<li>${highlight(location, it.where.history ? rawQuery : "")}</li>`).join("")}</ul></details>`
+          : `<div class="loc location-line">${locText}</div>`;
 
         const alts = e.inne_nazwy || [];
         const note = (e.status_miejsca?.opis || e.notka || "").toString().trim();
 
         const chips = alts.length
-          ? alts.map(a => `<span class="chip">${highlight(a, it.where.alt ? rawQuery : "")}</span>`).join("")
+          ? alts.map((a, i) => `<span class="chip">${nameFlag(e.jezyki[i + 1])}<span>${highlight(a, it.where.alt ? rawQuery : "")}</span></span>`).join("")
           : `<span class="chip" style="opacity:.75;">${ui[language].noAliases}</span>`;
 
         const noteHtml = note
@@ -543,8 +626,8 @@
           : "";
 
         card.innerHTML = `
-          <p class="name">${nameHtml}</p>
-          <div class="loc">${locHtml}</div>
+          <p class="name">${nameFlag(e.jezyki[0])}<span>${nameHtml}</span></p>
+          ${locHtml}
           <div class="chips">${chips}</div>
           ${noteHtml}
         `;
@@ -595,12 +678,20 @@
     async function init(){
       try{
         if(!Array.isArray(globalThis.MIEJSCOWOSCI)) throw new Error("Brak pliku Dane/miejscowosci.js");
-        const entries = globalThis.MIEJSCOWOSCI.map(([nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id]) => ({nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id}));
+        const history = globalThis.LOKALIZACJE_HISTORYCZNE ?? [];
+        const entries = globalThis.MIEJSCOWOSCI.map(([nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id, gmina, historyIds, kraj, jezyki = []]) => (
+          {nazwa, lokalizacja, inne_nazwy, notka, status_miejsca, geonames_id, gmina, kraj, jezyki, lokalizacje_historyczne: (historyIds ?? []).map(id => history[id])}
+        ));
         const nameKey = n => n.normalize("NFC").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().toLowerCase();
         db = entries.filter(e =>
           (e.inne_nazwy || []).some(n => typeof n === "string" && nameKey(n) && nameKey(n) !== nameKey(e.nazwa))
         );
-        for(const e of db) searchIndex.set(e, { name: norm(e.nazwa), loc: norm(e.lokalizacja + " " + (e.status_miejsca?.obecnie_czesc || "") + " " + (e.status_miejsca?.opis || "")), alts: (e.inne_nazwy || []).map(norm) });
+        for(const e of db) searchIndex.set(e, {
+          name: norm(e.nazwa),
+          loc: norm([e.lokalizacja, e.gmina && `gmina ${e.gmina}`, e.gmina && `municipality ${e.gmina}`, e.status_miejsca?.obecnie_czesc, e.status_miejsca?.opis].filter(Boolean).join(" ")),
+          alts: (e.inne_nazwy || []).map(norm),
+          history: e.lokalizacje_historyczne.map(norm)
+        });
         loadFailed = false;
         els.metaPill.textContent = ui[language].count(db.length);
         search();
@@ -620,7 +711,8 @@
       const lines = lastRendered.map(e => {
         const alts = (e.inne_nazwy || []).join(", ") || ui[language].noValue;
         const note = (e.status_miejsca?.opis || e.notka || "").toString().trim();
-        return `${e.nazwa} — ${e.lokalizacja} | ${ui[language].other}: ${alts}${note ? " | " + ui[language].note + ": " + note : ""}`;
+        const history = e.lokalizacje_historyczne.join(" / ");
+        return `${e.nazwa} — ${currentLocation(e)} | ${ui[language].other}: ${alts}${note ? " | " + ui[language].note + ": " + note : ""}${history ? " | " + ui[language].historyLabel + ": " + history : ""}`;
       }).join("\n");
 
       try{
@@ -635,6 +727,13 @@
     els.tName.addEventListener("change", search);
     els.tAlt.addEventListener("change", search);
     els.tLoc.addEventListener("change", search);
+    function showFlags(){
+      els.results.classList.toggle("hide-flags", !els.tFlags.checked);
+    }
+    els.tFlags.addEventListener("change", () => {
+      showFlags();
+      try { localStorage.setItem("show-flags", els.tFlags.checked ? "1" : "0"); } catch {}
+    });
 
     els.clearBtn.addEventListener("click", () => {
       els.q.value = "";
@@ -674,7 +773,11 @@
       }
     });
 
-    try { if(localStorage.getItem("interface-language") === "en") language = "en"; } catch {}
+    try {
+      if(localStorage.getItem("interface-language") === "en") language = "en";
+      els.tFlags.checked = localStorage.getItem("show-flags") === "1";
+    } catch {}
+    showFlags();
     applyLanguage();
     init();
   </script>
